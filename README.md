@@ -22,4 +22,4 @@ def mitigate_failure(service_name):
     print(f"⚠️ CRITICAL ALERT: Falha em {service_name}")
     print(f"🔄 PROTOCOL 09: Iniciando reinício forçado...")
     # Lógica de recuperação proprietária
-KNS Consultoria Global - Engenharia de Continuidade.
+   KNS Consultoria Global - Engenharia de Continuidade.
