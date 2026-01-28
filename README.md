@@ -1,25 +1,33 @@
 # ⚡ Protocolo 09 (Core Engine)
-### O Cérebro da Operação KNS
+> **Engine de Automação e Self-Healing para Monitoramento de Missão Crítica.**
 
-Este repositório hospeda a engine de automação e as rotinas de **Auto-Cura (Self-Healing)** que compõem o backend do ecossistema KNS.
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+![Zabbix](https://img.shields.io/badge/zabbix-%23CC0000.svg?style=for-the-badge&logo=zabbix&logoColor=white)
+![Grafana](https://img.shields.io/badge/grafana-%23F46800.svg?style=for-the-badge&logo=grafana&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
-## 🎯 O Que Ele Faz?
-O Protocolo 09 elimina a intervenção humana em falhas de nível L1/L2.
-1.  **Monitora:** Zabbix detecta anomalia (ex: Serviço travado, BGP Flapping).
-2.  **Valida:** Python analisa se é um falso-positivo.
-3.  **Executa:** O Robô aplica a correção via SSH (Restart, Clear Cache, Route Mitigation).
-4.  **Reporta:** Gera log de auditoria para o Dashboard.
+O **Protocolo 09 Core** é o coração tecnológico da **KNS Consultoria Global**. Esta engine foi projetada para atuar na vanguarda da **Engenharia de Continuidade**, eliminando a necessidade de intervenção humana em falhas de Nível 1 e 2 através de rotinas inteligentes de auto-cura.
+
+## 🎯 Objetivo Operacional
+Transformar operações de rede caóticas em sistemas previsíveis. O Protocolo 09 fecha o ciclo de disponibilidade:
+* **Detecção:** Monitoramento profundo via Zabbix.
+* **Validação:** Análise de falso-positivo via Python.
+* **Mitigação:** Execução de comandos via SSH/API em hardware Huawei, Datacom e OLTs.
+* **Observabilidade:** Dashboards de alta fidelidade no Grafana para auditoria.
 
 ## 📂 Estrutura do Projeto
-- `/automation`: Scripts Python para mitigação de falhas e interação SSH.
-- `/zabbix_templates`: Modelos XML otimizados para descoberta de OLTs e BGP.
-- `/grafana_dashboards`: JSONs dos painéis visuais de missão crítica.
+* `/automation`: Scripts Python voltados para mitigação e interação com infraestrutura.
+* `/zabbix_templates`: Modelos XML com descoberta automática (LLD) de ativos críticos.
+* `/grafana_dashboards`: Definições JSON para painéis de controle de missão crítica.
 
-## 💻 Exemplo de Lógica (Auto-Cura)
-O script principal `auto_healing.py` monitora serviços críticos e executa reinicialização forçada em caso de *deadlock*:
+## 🛠️ Requisitos Técnicos
+* Python 3.8+
+* Zabbix Server 6.0+
+* Acesso SSH/API aos ativos de rede
 
-```python
-def mitigate_failure(service_name):
-    print(f"⚠️ CRITICAL ALERT: Falha em {service_name}")
-    print(f"🔄 PROTOCOL 09: Iniciando reinício forçado...")
-    # Lógica de recuperação proprietária KNS
+---
+### 👨‍💻 Autor
+**Kaleb Nunes dos Santos** *Founder & Head of Engineering na [KNS Consultoria Global](https://knsconsultoria.com.br)*  
+Especialista em Observabilidade e Infraestrutura de Redes com 6 anos de experiência em NOC.
+
+[LinkedIn](https://linkedin.com/in/kalebnunes) | [GitHub](https://github.com/Kaleb-Nunes)
