@@ -1,19 +1,11 @@
-# Contribuindo para o Protocolo 09
+# Como contribuir
 
-Obrigado por se interessar em contribuir para o ecossistema da **KNS Consultoria Global**!. Como este é um projeto focado em **Missão Crítica**, mantemos padrões rigorosos de estabilidade.
+Abra uma issue descrevendo o ambiente, a configuração (sem senha nem endereço interno) e o trecho do log de auditoria.
 
-## Como contribuir?
+Para mudar o código:
 
-1. **Relatando Bugs:** Abra uma *Issue* detalhando o problema e o ambiente.
-2. **Novas Funcionalidades:** Sugestões de automação para novos vendors (Cisco, Juniper, Mikrotik) são bem-vindas.
-3. **Pull Requests:** * Garanta que o código Python segue as normas da PEP 8.
-    * Documente qualquer nova integração.
+1. Rode `python3 -m unittest` e `python3 laboratorio/demonstrar.py`.
+2. Mudança de comportamento vem com um teste que falha sem ela.
+3. Decisão nova entra em `docs/decisoes.md` com o custo dela.
 
-## Padrão de Engenharia
-Todo código submetido deve ser:
-* **Resiliente:** Inclua tratamento de exceções para evitar paradas inesperadas.
-* **Seguro:** Nunca deixe credenciais ou IPs expostos no código.
-* **Documentado:** Explique claramente o objetivo da automação.
-
----
-Garantindo a continuidade através da automação.
+O projeto usa só a biblioteca padrão do Python. Dependência externa precisa de um bom motivo.

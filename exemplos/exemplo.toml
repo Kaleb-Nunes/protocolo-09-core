@@ -1,0 +1,30 @@
+# Copie para servicos.toml e ajuste. Campo escrito errado é recusado ao carregar.
+
+[motor]
+intervalo = 10          # segundos entre rodadas
+confirmacoes = 3        # falhas seguidas até confirmar
+freio_geral = 3         # com tantas falhas independentes ao mesmo tempo, não age
+auditoria = "auditoria.jsonl"
+estado = "estado.json"  # foto da última rodada, para um painel ler
+
+[[servico]]
+nome = "roteador"
+checagem = { tipo = "tcp", host = "192.168.0.1", porta = 443, limite = 2 }
+# Sem ação: se cair, o motor registra e escala para uma pessoa.
+
+[[servico]]
+nome = "site"
+depende_de = "roteador"
+checagem = { tipo = "http", url = "http://127.0.0.1/", contem = "Entrar" }
+
+[servico.acao]
+comando = ["systemctl", "restart", "nginx"]
+limite = 30             # segundos até encerrar o comando travado
+tentativas = 2          # dentro da janela
+janela = 3600
+espera = 5              # segundos antes de conferir se voltou
+
+[[servico]]
+nome = "banco"
+# O Zabbix decide se há problema. O token vem da variável ZABBIX_TOKEN.
+checagem = { tipo = "zabbix", url = "http://zabbix.exemplo/api_jsonrpc.php", host = "banco", gatilho = "PostgreSQL" }

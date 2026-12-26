@@ -1,0 +1,20 @@
+# Usa o laboratório do kns-noc-dashboard: Zabbix 7.0 e três sites em contêiner.
+# A loja é vigiada pelo Zabbix. O estoque e o portal, direto pelo motor.
+
+[motor]
+intervalo = 5
+confirmacoes = 2
+
+[[servico]]
+nome = "loja"
+checagem = { tipo = "zabbix", url = "http://127.0.0.1:8080/api_jsonrpc.php", host = "loja", gatilho = "HTTP" }
+acao = { comando = ["docker", "start", "lab-loja"], espera = 12 }
+
+[[servico]]
+nome = "estoque"
+checagem = { tipo = "http", url = "http://127.0.0.1:18082/", limite = 2 }
+acao = { comando = ["docker", "start", "lab-estoque"], espera = 2 }
+
+[[servico]]
+nome = "portal"
+checagem = { tipo = "http", url = "http://127.0.0.1:18083/", limite = 2 }

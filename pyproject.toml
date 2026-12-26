@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protocolo09"
+description = "Confirma a falha, age com limite e prova que o serviço voltou"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = []
+
+[project.scripts]
+protocolo09 = "protocolo09.cli:main"
+
+[tool.setuptools]
+packages = ["protocolo09"]
+
+[tool.setuptools.dynamic]
+version = { attr = "protocolo09.__version__" }
